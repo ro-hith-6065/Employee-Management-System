@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+{% block content %}
+<section class="card card-float login-card">
+  <h1 class="title-hero shimmer">Welcome back</h1>
+  <form method="POST" action="{{ url_for('login') }}" class="grid-2 form-animated">
+    <label class="field">
+      <span>Email</span>
+      <input class="input focus-glow" type="email" name="email" required />
+    </label>
+    <label class="field">
+      <span>Password</span>
+      <input class="input focus-glow" type="password" name="password" required />
+    </label>
+    <div class="grid-span-2">
+      <button type="submit" class="btn ripple zoom-in">Sign in</button>
+    </div>
+  </form>
+</section>
+
+<section class="card collapsible card-float delay-1">
+  <details>
+    <summary class="summary chevron">Change Password (on login)</summary>
+    <form method="POST" action="{{ url_for('change_password') }}" class="grid-2 mt-2 form-animated">
+      <label class="field">
+        <span>Email</span>
+        <input class="input focus-glow" type="email" name="cp_email" required />
+      </label>
+      <label class="field">
+        <span>Current Password</span>
+        <input class="input focus-glow" type="password" name="cp_old_password" required />
+      </label>
+      <label class="field">
+        <span>New Password</span>
+        <input class="input focus-glow" type="password" name="cp_new_password" required minlength="6" />
+      </label>
+      <label class="field">
+        <span>Confirm New Password</span>
+        <input class="input focus-glow" type="password" name="cp_confirm_password" required minlength="6" />
+      </label>
+      <div class="grid-span-2">
+        <button type="submit" class="btn ripple">Update Password</button>
+      </div>
+    </form>
+  </details>
+</section>
+
+{% endblock %}

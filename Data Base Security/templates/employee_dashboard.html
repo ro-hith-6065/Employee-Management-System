@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>{% extends "layout.html" %}
+{% block content %}
+<h1 class="title-hero fade-up">Employee Dashboard</h1>
+
+<section class="card card-fade">
+  <h2 class="section-title">Your Profile</h2>
+  <ul class="plain">
+    <li><strong>Name:</strong> {{ user.name }}</li>
+    <li><strong>Email:</strong> {{ user.email }}</li>
+    <li><strong>Role:</strong> <span class="badge">{{ user.role }}</span></li>
+    <li><strong>Current Salary:</strong> ₹ {{ user.salary }}</li>
+  </ul>
+</section>
+
+<section class="card card-fade">
+  <h2 class="section-title">Your Salary Changes</h2>
+  <div class="responsive-table">
+    <table class="table hover-rows">
+      <thead>
+        <tr>
+          <th>Change</th><th>Old</th><th>New</th><th>Note</th><th>When</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in history %}
+          <tr class="row-stagger">
+            <td>
+              {% if row.change_amount >= 0 %}
+                <span class="chip up">+₹ {{ row.change_amount }}</span>
+              {% else %}
+                <span class="chip down">-₹ {{ (row.change_amount * -1) }}</span>
+              {% endif %}
+            </td>
+            <td>₹ {{ row.old_salary }}</td>
+            <td>₹ {{ row.new_salary }}</td>
+            <td>{{ row.note or "-" }}</td>
+            <td>{{ row.changed_at }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5"><em>No changes yet.</em></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card card-fade">
+  <h2 class="section-title">People in Your Role</h2>
+  <div class="responsive-table">
+    <table class="table hover-rows">
+      <thead>
+        <tr><th>Name</th><th>Email</th></tr>
+      </thead>
+      <tbody>
+        {% for mate in teammates %}
+        <tr class="row-stagger">
+          <td>{{ mate.name }}</td>
+          <td>{{ mate.email }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="2"><em>No one else in your role yet.</em></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

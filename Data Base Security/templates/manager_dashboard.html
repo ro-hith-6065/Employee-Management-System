@@ -1,0 +1,71 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1 class="title-hero fade-up">Manager Dashboard</h1>
+
+<section class="card card-fade">
+  <h2 class="section-title">All Employees</h2>
+  <div class="responsive-table">
+    <table class="table hover-rows">
+      <thead>
+        <tr>
+          <th>Name</th><th>Email</th><th>Role</th><th>Salary</th><th>Update Salary</th><th>Remove</th>
+        </tr>
+      </thead>
+      <tbody id="emp-tbody">
+        {% for e in employees %}
+          <tr class="row-stagger">
+            <td>{{ e.name }}</td>
+            <td>{{ e.email }}</td>
+            <td><span class="badge">{{ e.role }}</span></td>
+            <td>₹ {{ e.salary }}</td>
+            <td>
+              <form method="POST" action="{{ url_for('update_salary', user_id=e.id) }}" class="inline">
+                <input class="input compact" type="number" name="new_salary" min="0" placeholder="New salary" required />
+                <input class="input compact" type="text" name="note" placeholder="Note (optional)" />
+                <button type="submit" class="btn mini">Save</button>
+              </form>
+            </td>
+            <td>
+              <form method="POST" action="{{ url_for('delete_employee', user_id=e.id) }}" class="inline"
+                    onsubmit="return confirmDelete('{{ e.name }}');">
+                <button type="submit" class="btn danger mini">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6"><em>No employees yet.</em></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card card-fade">
+  <h2 class="section-title">Add New Employee (grant access)</h2>
+  <form method="POST" action="{{ url_for('add_employee') }}" class="grid-2 form-animated">
+    <label class="field">
+      <span>Full Name</span>
+      <input class="input" type="text" name="name" required />
+    </label>
+    <label class="field">
+      <span>Email</span>
+      <input class="input" type="email" name="email" required />
+    </label>
+    <label class="field">
+      <span>Role</span>
+      <input class="input" type="text" name="role" placeholder="Developer, HR, ..." required />
+    </label>
+    <label class="field">
+      <span>Salary</span>
+      <input class="input" type="number" name="salary" min="0" required />
+    </label>
+    <label class="field grid-span-2">
+      <span>Temporary Password</span>
+      <input class="input" type="password" name="password" required minlength="6" />
+    </label>
+    <div class="grid-span-2">
+      <button type="submit" class="btn ripple">Add Employee</button>
+    </div>
+  </form>
+</section>
+{% endblock %}
